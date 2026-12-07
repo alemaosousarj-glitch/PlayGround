@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Ligação às Três da Manhã</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="game" width="1280" height="720" aria-label="Jogabilidade"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="topbar">
+      <div class="brand"><span></span>LIGAÇÃO 3:AM</div>
+      <div id="clock" class="clock">11:00 PM</div>
+      <div class="day">NOITE <b id="dayNum">1</b><i>/10</i></div>
+    </div>
+    <div class="health-panel">
+      <div class="health-title">VIDA <b id="healthText">100%</b></div>
+      <div class="health-track"><div id="healthBar"></div></div>
+    </div>
+    <div id="objective" class="objective">Sobreviva até o amanhecer.</div>
+  </div>
+
+  <div id="cameraPanel" class="hidden">
+    <div class="cam-title"><span class="rec-dot"></span> SISTEMA DE VIGILÂNCIA <b id="camName">SALA</b></div>
+    <button class="close-cam" id="closeCam">×</button>
+    <div class="camera-grid">
+      <button data-camera="sala">SALA</button><button data-camera="cozinha">COZINHA</button>
+      <button data-camera="corredor">CORREDOR</button><button data-camera="porta">PORTA</button>
+      <button data-camera="quintal">QUINTAL</button><button data-camera="quarto">QUARTO</button>
+    </div>
+  </div>
+
+  <div id="phonePanel" class="hidden">
+    <div class="phone-alert">CHAMADA DESCONHECIDA</div>
+    <div class="phone-buttons"><button id="ignorePhone">NÃO ATENDER</button><button id="answerPhone" class="danger">ATENDER</button></div>
+  </div>
+
+  <div id="inventory">
+    <button class="item" data-item="cookie"><span class="cookie-icon">●</span><div><b>COOKIE</b><small id="cookieCount">3</small></div></button>
+    <button class="item" data-item="milk"><span class="milk-icon">▣</span><div><b>LEITE</b><small id="milkCount">2</small></div></button>
+    <button class="item" data-item="coffee"><span class="coffee-icon">☕</span><div><b>CAFÉ</b><small id="coffeeCount">2</small></div></button>
+  </div>
+
+  <div id="controls"><button id="cameraBtn"><span>▦</span> CÂMERAS</button><button id="phoneBtn"><span>☎</span> TELEFONE</button></div>
+
+  <div id="tutorial" class="modal hidden">
+    <div class="modal-card tutorial-card">
+      <div class="tutorial-head"><span>PROTOCOLO DE SOBREVIVÊNCIA</span><b>01</b></div>
+      <h1>VOCÊ NÃO ESTÁ SOZINHO.</h1>
+      <p>Proteja a casa durante a madrugada.</p>
+      <div class="tutorial-grid">
+        <div><kbd>WASD</kbd><span><b>MOVER</b><small>Use as setas ou WASD</small></span></div>
+        <div><kbd>▦</kbd><span><b>CÂMERAS</b><small>Observe todos os ambientes</small></span></div>
+        <div><kbd>●</kbd><span><b>ALIMENTOS</b><small>Recuperam vida e energia</small></span></div>
+        <div><kbd>☎</kbd><span><b>NÃO ATENDA</b><small>Chamadas suspeitas são perigosas</small></span></div>
+      </div>
+      <button id="startBtn">ENTRAR NA CASA</button>
+    </div>
+  </div>
+
+  <div id="message" class="modal hidden"><div class="modal-card end-card"><div id="endTag" class="end-tag">NOITE CONCLUÍDA</div><h1 id="endTitle">VOCÊ SOBREVIVEU!</h1><p id="endText"></p><div id="daysList"></div><button id="restartBtn">JOGAR NOVAMENTE</button></div></div>
+
+  <div id="toast"></div>
+  <script src="game.js"></script>
+</body>
+</html>
